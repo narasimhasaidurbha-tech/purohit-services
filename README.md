@@ -14,7 +14,7 @@ Voice recordings can be started, stopped, played, deleted and recorded again. Do
 
 ## Original artwork
 
-The expected original image is missing. Supply it unchanged under assets/images/. Preserve its actual file format and update only the relative src if different. No replacement has been used. See reports/CLIENT_DEMO_CORRECTIONS.md for the 404 diagnosis.
+The owner-supplied original PNG is included unchanged at assets/images/ganesha-original.png. Source and deployed checksums match. The image is centered between the Telugu blessing and main heading, with its original aspect ratio and no crop or recolouring.
 
 ## Tests
 
@@ -29,6 +29,9 @@ Start the HTTP server before browser tests. All test records are synthetic; brow
 
 ## Deployment
 
-Owner approved public demo publication including the temporary number and original artwork. GitHub CLI is installed but requires owner sign-in; no repository/public Pages URL exists yet. The Pages workflow and deployment guide are ready. See reports/DEPLOYMENT_GUIDE.md. No paid frontend hosting is needed.
+- Public demo: https://narasimhasaidurbha-tech.github.io/purohit-services/
+- Repository: https://github.com/narasimhasaidurbha-tech/purohit-services
 
-Existing Supabase SQL, private Storage, Edge Functions, official Meta notification worker and optional FFmpeg service remain available. Never put backend credentials in js/config.js; only its submitUrl is public. See reports/PENDING_CONFIGURATION.md for production setup.
+GitHub Pages is enabled with HTTPS and Actions deployment. Owner approved public publication of the temporary WhatsApp number and original artwork. Deployment and 12 public smoke checks passed. Run `node tests/public-smoke.mjs` to repeat public checks without sending messages. See reports/public-smoke-results.json and reports/DEVELOPMENT_REPORT.md.
+
+Existing Supabase SQL, private Storage, Edge Functions, official Meta notification worker and optional FFmpeg service remain available for production setup. Never put backend credentials in js/config.js; only its submitUrl is public. See reports/PENDING_CONFIGURATION.md.

@@ -2,10 +2,10 @@
 import {chromium} from '@playwright/test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {mkdir,writeFile} from 'node:fs/promises';
 const base=process.env.PUBLIC_SITE_URL||'https://narasimhasaidurbha-tech.github.io/purohit-services/';
 const results=[];const pass=(name,detail='')=>results.push({name,status:'PASSED',detail});
-const browser=await chromium.launch({headless:true,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
+const browser=await chromium.launch({headless:true,timeout:20000,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
 try{
  const page=await browser.newPage();await mkdir('reports/public-screenshots',{recursive:true});
- const response=await page.goto(base,{waitUntil:'networkidle'});assert.equal(response.status(),200);assert.equal(new URL(page.url()).protocol,'https:');pass('Public HTTPS page returns HTTP 200',page.url());
+ const response=await page.goto(base,{waitUntil:'load',timeout:30000});await page.waitForFunction(()=>document.querySelectorAll('.service').length===6,{},{timeout:15000});await page.waitForFunction(()=>{const i=document.getElementById('ganesha');return i.complete&&i.naturalWidth>0},{},{timeout:15000});assert.equal(response.status(),200);assert.equal(new URL(page.url()).protocol,'https:');pass('Public HTTPS page returns HTTP 200',page.url());
  assert.equal(await page.locator('main>section').count(),3);assert.equal(await page.locator('.service').count(),6);assert.ok(await page.locator('#intro-title').isVisible());assert.ok((await page.locator('body').innerText()).includes('పురోహిత సేవలకు స్వాగతం'));pass('Three sections and bilingual services render');
  for(const asset of ['css/style.css','js/app.js','js/config.js','js/whatsapp.js','js/recorder.js','js/validation.js','js/api.js']){const r=await page.request.get(new URL(asset,base).href);assert.equal(r.status(),200,asset);}
  pass('All frontend scripts and stylesheet load from project path');

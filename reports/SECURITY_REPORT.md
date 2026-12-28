@@ -1,3 +1,19 @@
+# Published client demo — verified
+
+- Public website: https://narasimhasaidurbha-tech.github.io/purohit-services/
+- Repository: https://github.com/narasimhasaidurbha-tech/purohit-services
+- Local website: http://127.0.0.1:8080/
+- Artwork deployment: https://github.com/narasimhasaidurbha-tech/purohit-services/actions/runs/52243500417 — successful.
+- Original supplied PNG installed unchanged at assets/images/ganesha-original.png. Local and public SHA-256: 5da986071d426f14e6d15617e6dceb080579740ce7646990e730ae0d4781497d.
+- Latest tests: 35 Node tests, 27 local browser tests and 12 public smoke checks PASSED; no failures in the final runs.
+- Live checks cover HTTPS, frontend assets, bilingual sections, original artwork integrity/position/aspect ratio, six viewport widths, WhatsApp draft destination/encoding and MediaRecorder controls with a synthetic microphone. Public screenshots/results are saved in public-screenshots/ and public-smoke-results.json.
+- WhatsApp is manual click-to-chat. Customers press Send and attach downloaded audio themselves. Database and automatic Meta API delivery remain unconfigured. No real message was sent by automated tests. Physical-device and production backend/API checks remain BLOCKED.
+- The first public smoke attempt found zero rendered services during a transient load. A diagnostic retry rendered all six services with no browser errors. The test now explicitly waits for script/image readiness; all 12 checks then passed.
+
+This status supersedes the historical setup blockers and counts below.
+
+---
+
 # Latest demo revision
 
 Added manual WhatsApp draft behaviour with explicit consent, exact URL encoding, one configurable temporary contact, honest no-database/no-automatic-send notices and original audio download. No backend secrets were added. The owner authorized public display of the supplied temporary number and artwork. Demo tests confirm no database POST/localStorage writes; test WhatsApp navigation is intercepted and no real messages are sent. Original audio remains an in-memory Blob and is never committed or uploaded by the demo flow. Added audio extensions to .gitignore. GitHub source publication is pending authentication, and no external security check is claimed as passed.

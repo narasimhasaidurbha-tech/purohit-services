@@ -1,0 +1,67 @@
+{
+  "url": "https://narasimhasaidurbha-tech.github.io/purohit-services/",
+  "results": [
+    {
+      "name": "Public HTTPS page returns HTTP 200",
+      "status": "PASSED",
+      "detail": "https://narasimhasaidurbha-tech.github.io/purohit-services/"
+    },
+    {
+      "name": "Three sections and bilingual services render",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "All frontend scripts and stylesheet load from project path",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public original image loads with matching source SHA-256",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public 375px layout, image centering, aspect ratio and element order",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public 390px layout, image centering, aspect ratio and element order",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public 430px layout, image centering, aspect ratio and element order",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public 768px layout, image centering, aspect ratio and element order",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public 1280px layout, image centering, aspect ratio and element order",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public 1440px layout, image centering, aspect ratio and element order",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public WhatsApp destination, encoded draft and honest demo notice (opening mocked)",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "name": "Public HTTPS MediaRecorder, timer, preview, download control and deletion (synthetic microphone)",
+      "status": "PASSED",
+      "detail": ""
+    }
+  ],
+  "passed": 12,
+  "failed": 0
+}
