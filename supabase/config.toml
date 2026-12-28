@@ -1,0 +1,8 @@
+[functions.submit-enquiry]
+verify_jwt = false
+[functions.notification-worker]
+verify_jwt = false
+[functions.whatsapp-webhook]
+verify_jwt = false
+[functions.data-retention]
+verify_jwt = false

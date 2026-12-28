@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+supabase/.temp/
+playwright-results/
+test-results/
+
+# Customer voice files are never repository content.
+*.webm
+*.m4a
+*.mp3
+*.ogg
+*.wav
+*.aac

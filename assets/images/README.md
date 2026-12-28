@@ -1,0 +1,1 @@
+Place the owner's original first Ganesha artwork here, unchanged. It was not included with the supplied brief. Expected path: ganesha-original.webp. If the original is PNG/JPEG, preserve its original format and update the single image src in index.html. Do not generate, redraw, recolour, crop or compress it. The site reserves its space without showing a substitute or image frame.

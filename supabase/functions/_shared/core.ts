@@ -1,0 +1,6 @@
+import {createClient} from 'npm:@supabase/supabase-js@2.49.8';
+export const env=(key:string)=>Deno.env.get(key)||'';
+export const db=()=>createClient(env('SUPABASE_URL'),env('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false}});
+export const json=(body:unknown,status=200,headers:Record<string,string>={})=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store',...headers}});
+export async function digest(s:string|ArrayBuffer){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',typeof s==='string'?new TextEncoder().encode(s):s))).map(x=>x.toString(16).padStart(2,'0')).join('');}
+export function audioSignature(bytes:Uint8Array,mime:string){const text=(a:number,b:number)=>String.fromCharCode(...bytes.slice(a,b));if(mime==='audio/webm')return bytes[0]===0x1a&&bytes[1]===0x45&&bytes[2]===0xdf&&bytes[3]===0xa3;if(mime==='audio/mp4')return text(4,8)==='ftyp';if(mime==='audio/ogg')return text(0,4)==='OggS';if(mime.includes('wav'))return text(0,4)==='RIFF'&&text(8,12)==='WAVE';if(mime==='audio/mpeg')return text(0,3)==='ID3'||bytes[0]===255&&(bytes[1]&224)===224;if(mime==='audio/aac')return bytes[0]===255&&(bytes[1]&246)===240;return false;}

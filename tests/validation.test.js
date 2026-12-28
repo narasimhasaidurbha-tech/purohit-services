@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validate,normalizePhone,allowedMime} from '../js/validation.js';import {formatNotification} from '../supabase/functions/_shared/messages.js';
+const valid={full_name:'Test Customer',age:'35',phone_number:'9876543210',city:'Test City',village:'',requirement_type:'text',requirement_text:'పూజ అవసరం',consent_given:true};
+test('valid Telugu enquiry and optional village',()=>assert.deepEqual(validate(valid),[]));
+for(const [name,change] of [['empty name',{full_name:' '}],['invalid age',{age:'0'}],['fractional age',{age:'2.2'}],['invalid phone',{phone_number:'123'}],['missing city',{city:''}],['empty requirement',{requirement_text:' '}],['long requirement',{requirement_text:'x'.repeat(2001)}],['missing consent',{consent_given:false}],['invalid type',{requirement_type:'other'}],['long village',{village:'x'.repeat(101)}],['long additional',{additional_requirements:'x'.repeat(2001)}]])test(name,()=>assert.ok(validate({...valid,...change}).length));
+test('normalizes Indian international and local numbers',()=>{for(const n of ['9876543210','+91 98765 43210','919876543210'])assert.equal(normalizePhone(n),'+919876543210')});
+test('rejects non-Indian and invalid mobile prefixes',()=>{for(const n of ['+19876543210','5876543210','987654321011'])assert.equal(normalizePhone(n),null)});
+test('voice requires actual bytes',()=>assert.ok(validate({...valid,requirement_type:'voice',voice_duration_seconds:2},new Blob([],{type:'audio/webm'})).length));
+test('valid voice enquiry',()=>assert.deepEqual(validate({...valid,requirement_type:'voice',voice_duration_seconds:2},new Blob(['test'],{type:'audio/webm;codecs=opus'})),[]));
+test('oversized audio rejection',()=>assert.ok(validate({...valid,requirement_type:'voice',voice_duration_seconds:2},{size:8388609,type:'audio/mp4'}).length));
+test('invalid MIME rejection',()=>assert.equal(allowedMime('text/html'),false));
+test('maximum duration rejection',()=>assert.ok(validate({...valid,requirement_type:'voice',voice_duration_seconds:121},{size:10,type:'audio/mp4'}).length));
+test('text notification includes full requirement and phone',()=>{const s=formatNotification({...valid,enquiry_reference:'PS-TEST',created_at:'2026-01-01T00:00:00Z'});assert.ok(s.includes('పూజ అవసరం'));assert.ok(s.includes(valid.phone_number));assert.ok(s.includes('Not Provided'));assert.ok(s.includes('IST'))});
+test('voice notification includes duration and phone',()=>{const s=formatNotification({...valid,requirement_type:'voice',voice_duration_seconds:10,created_at:'2026-01-01T00:00:00Z'});assert.ok(s.includes('10 seconds'));assert.ok(s.includes(valid.phone_number))});
